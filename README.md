@@ -218,6 +218,23 @@ Limits to know about:
 .venv\Scripts\python -m pytest
 ```
 
+## .NET implementation
+
+An independent .NET implementation is available under `dotnet/`. It uses the current
+workspace JSON files and can evaluate saved runs without a Python environment.
+
+```bash
+dotnet build dotnet/ModelFit.slnx
+dotnet test dotnet/ModelFit.slnx
+dotnet run --project dotnet/src/ModelFit.Cli/ModelFit.Cli.csproj -- \
+  report examples/christmas-returns
+```
+
+The CLI currently supports:
+
+- `report <workspace> [--run <run-id>]` - summarize a saved run.
+- `check <workspace> --deployment <name>` - verify a saved CI gate deployment.
+
 There are 58 tests, and none of them call a model. They cover the checks, verdicts and gate rules, calibration arithmetic, retries with `Retry-After`, content filter blocks, the budget cap and stop button, the reply cache, CSV and JSONL import, the decision record and gate staleness, the web UI end to end with a scripted provider, the cross-site request guard, and the demo workspace. The last group checks that `cases.jsonl` matches its generator, and that a perfect answer passes every deterministic check on every case.
 
 ## License

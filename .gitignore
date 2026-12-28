@@ -4,3 +4,5 @@ __pycache__/
 *.egg-info/
 .modelfit/
 .test-tmp*/
+dotnet/**/bin/
+dotnet/**/obj/
